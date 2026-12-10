@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Animated Indian Flag</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #87CEEB, white);
+        }
+
+        .container {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        /* Flag Pole */
+        .pole {
+            width: 10px;
+            height: 350px;
+            background: linear-gradient(to right, gray, white, gray);
+            border-radius: 5px;
+        }
+
+        /* Flag */
+        .flag {
+            width: 360px;
+            height: 240px;
+            margin-top: 10px;
+            transform-origin: left center;
+            animation: wave 2s ease-in-out infinite alternate;
+            box-shadow: 5px 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .saffron {
+            height: 80px;
+            background: #FF9933;
+        }
+
+        .white {
+            height: 80px;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .green {
+            height: 80px;
+            background: #138808;
+        }
+
+        /* Ashoka Chakra */
+        .chakra {
+            width: 60px;
+            height: 60px;
+            border: 3px solid navy;
+            border-radius: 50%;
+            background: repeating-conic-gradient(
+                navy 0deg 2deg,
+                transparent 2deg 15deg
+            );
+            position: relative;
+            animation: rotate 5s linear infinite;
+        }
+
+        /* Chakra Center */
+        .chakra::after {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background: navy;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Flag Waving */
+        @keyframes wave {
+            0% {
+                transform: perspective(500px) rotateY(0deg);
+            }
+
+            100% {
+                transform: perspective(500px) rotateY(-12deg);
+            }
+        }
+
+        /* Chakra Rotation */
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="pole"></div>
+
+        <div class="flag">
+
+            <div class="saffron"></div>
+
+            <div class="white">
+                <div class="chakra"></div>
+            </div>
+
+            <div class="green"></div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
+```
